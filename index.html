@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Profilime Hoşgeldin :D</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor:none;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  color:white;
+}
+
+/* ARKA PLAN VIDEO */
+#bgVideo{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+  filter:brightness(.6);
+}
+
+/* KARARTMA */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.25);
+  z-index:-2;
+}
+
+/* ÖZEL CURSOR */
+.cursor{
+  width:12px;
+  height:12px;
+  background:#00ffff;
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:999;
+}
+
+/* KART */
+.container{
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:420px;
+  padding:30px;
+  border-radius:22px;
+  background:linear-gradient(135deg, rgba(90,0,0,.85), rgba(30,0,0,.85));
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 60px rgba(0,0,0,.9);
+  text-align:center;
+  animation:fade .8s ease;
+}
+
+/* PROFIL RESMI */
+.avatar{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,255,255,.3);
+  margin-bottom:12px;
+}
+
+/* RESIM YUKLE */
+.upload{
+  margin:12px auto;
+  font-size:13px;
+  opacity:.7;
+}
+
+input[type=file]{
+  display:none;
+}
+
+label{
+  cursor:none;
+  padding:6px 12px;
+  border-radius:8px;
+  background:rgba(255,255,255,.15);
+}
+
+/* YAZILAR */
+h1{
+  color:#00ffff;
+  font-size:26px;
+}
+
+.desc{
+  margin-top:8px;
+  font-size:14px;
+  opacity:.85;
+}
+
+/* ICONLAR */
+.icons{
+  margin-top:18px;
+}
+
+.icons img{
+  width:32px;
+  margin:0 6px;
+  filter:invert(1);
+  opacity:.9;
+}
+
+/* GÖRÜNTÜLENME */
+.views{
+  position:absolute;
+  bottom:18px;
+  left:22px;
+  font-size:13px;
+  opacity:.7;
+}
+
+/* SES BUTONU */
+.sound{
+  position:absolute;
+  top:20px;
+  left:20px;
+  font-size:22px;
+}
+
+/* ANIM */
+@keyframes fade{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="bgVideo">
+  <source src="0108 (1).mp4" type="video/mp4">
+</video>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+
+<!-- SES -->
+<div class="sound" onclick="toggleMusic()">🔊</div>
+
+<!-- PROFIL -->
+<div class="container">
+  <div class="card">
+    <img id="avatar" class="avatar" src="https://images-ext-1.discordapp.net/external/wuGSmJd5kzRiUpio-EfszQ-SNR_0rqK1HOnj47pay_k/%3Fsize%3D2048/https/cdn.discordapp.com/avatars/1244211537363861518/a161c51def7e043bea448e65746a7022.png?format=webp&quality=lossless&width=919&height=919">
+
+    <h1>SametBey</h1>
+    <div class="desc">“Sol Üstteki Ses Butonuna Bas :D”</div>
+
+    <div class="icons">
+     <a href="https://discord.gg/N2Fgp5a9gf" target="_blank">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/discord.svg">
+</a>
+      <a href="https://steamcommunity.com/profiles/76561199546778705/" target="_blank">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/steam.svg">
+</a>
+      <a href="https://www.youtube.com/@Tahacvs" target="_blank">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/youtube.svg">
+</a>
+    </div>
+
+    <div class="views">👁 12.671</div>
+  </div>
+</div>
+
+<!-- MUZIK -->
+<audio id="music" loop>
+  <source src="müzikkkk.MP3">
+</audio>
+
+<script>
+/* CURSOR */
+const cursor = document.querySelector(".cursor");
+document.addEventListener("mousemove", e=>{
+  cursor.style.left = e.clientX+"px";
+  cursor.style.top = e.clientY+"px";
+});
+
+/* MUZIK */
+const music = document.getElementById("music");
+let play=false;
+function toggleMusic(){
+  play ? music.pause() : music.play();
+  play=!play;
+}
+
+/* RESIM YUKLE */
+document.getElementById("file").addEventListener("change", e=>{
+  const file = e.target.files[0];
+  if(file){
+    document.getElementById("avatar").src = URL.createObjectURL(file);
+  }
+});
+
+/* TILT */
+document.addEventListener("mousemove", e=>{
+  const card = document.querySelector(".card");
+  const x = (window.innerWidth/2 - e.pageX)/50;
+  const y = (window.innerHeight/2 - e.pageY)/50;
+  card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+</script>
+
+</body>
+</html>
